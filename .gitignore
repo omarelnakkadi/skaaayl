@@ -49,3 +49,7 @@ next-env.d.ts
 pitch-deck/
 pitch-hub/
 trailer/
+
+# Cloudflare / OpenNext build artifacts
+.open-next/
+.wrangler/
