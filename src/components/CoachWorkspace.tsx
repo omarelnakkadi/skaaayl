@@ -62,9 +62,17 @@ export function CoachWorkspace({ embedded = false }: { embedded?: boolean } = {}
   const [activeId, setActiveId] = useState<string | null>(null);
   const [loadingList, setLoadingList] = useState(true);
   const [apiConfigured, setApiConfigured] = useState<boolean | null>(null);
-  const [showSidebar, setShowSidebar] = useState(true);
-  const [showDossier, setShowDossier] = useState(true);
+  const [showSidebar, setShowSidebar] = useState(false);
+  const [showDossier, setShowDossier] = useState(false);
   const [creatingNew, setCreatingNew] = useState(false);
+
+  // Open side rails by default on desktop, keep collapsed on phones
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      if (window.innerWidth >= 768) setShowSidebar(true);
+      if (window.innerWidth >= 1024) setShowDossier(true);
+    }
+  }, []);
 
   // New venture form state
   const [newName, setNewName] = useState("");
@@ -316,13 +324,21 @@ export function CoachWorkspace({ embedded = false }: { embedded?: boolean } = {}
     <div
       className={
         embedded
-          ? "flex h-[680px] w-full overflow-hidden bg-[#0D0E10] text-[#F2EFE9] sm:h-[780px]"
-          : "flex h-screen w-screen overflow-hidden bg-[#0D0E10] text-[#F2EFE9]"
+          ? "relative flex h-[680px] w-full overflow-hidden bg-[#0D0E10] text-[#F2EFE9] sm:h-[780px]"
+          : "relative flex h-[100dvh] w-screen overflow-hidden bg-[#0D0E10] text-[#F2EFE9]"
       }
     >
-      {/* LEFT RAIL: Collapsible Ventures & Stage Tray */}
+      {/* Mobile backdrop for Left Rail drawer */}
+      {showSidebar && (
+        <div
+          onClick={() => setShowSidebar(false)}
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-[1px] md:hidden"
+        />
+      )}
+
+      {/* LEFT RAIL: Collapsible Ventures & Stage Tray (slide-over drawer on mobile) */}
       {showSidebar ? (
-        <aside className="flex w-[260px] shrink-0 flex-col border-r border-[#1F2228] bg-[#101215]">
+        <aside className="fixed inset-y-0 left-0 z-40 flex w-[270px] shrink-0 flex-col border-r border-[#1F2228] bg-[#101215] shadow-2xl md:static md:w-[260px] md:shadow-none">
           <div className="flex items-center justify-between border-b border-[#1F2228] px-4 py-4">
             <div className="min-w-0">
               <div className="font-serif text-xl tracking-tight text-[#F6F3EC]">
@@ -797,14 +813,35 @@ export function CoachWorkspace({ embedded = false }: { embedded?: boolean } = {}
         )}
       </main>
 
-      {/* RIGHT PANEL: Living Founder Dossier (User's Own Outputs Only) */}
+      {/* RIGHT PANEL: Living Founder Notebook (desktop side rail + mobile slide-over drawer) */}
       {activeVenture && !creatingNew && showDossier && (
-        <div className="hidden w-[330px] shrink-0 lg:block">
-          <DossierPanel venture={activeVenture} />
-        </div>
+        <>
+          <div
+            onClick={() => setShowDossier(false)}
+            className="fixed inset-0 z-30 bg-black/60 backdrop-blur-[1px] lg:hidden"
+          />
+          <div className="fixed inset-y-0 right-0 z-40 flex w-[90vw] max-w-[360px] flex-col shadow-2xl lg:static lg:z-auto lg:w-[330px] lg:shrink-0 lg:shadow-none">
+            <div className="flex items-center justify-between border-b border-[#1F2228] bg-[#111316] px-4 py-2.5 lg:hidden">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8E8B84]">
+                Founder Notebook
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowDossier(false)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[#262A32] bg-[#171A1F] px-2.5 py-1 text-xs text-[#E3E0D8]"
+              >
+                <X className="h-3.5 w-3.5" />
+                Close
+              </button>
+            </div>
+            <div className="min-h-0 flex-1">
+              <DossierPanel venture={activeVenture} />
+            </div>
+          </div>
+        </>
       )}
 
-      {/* Mobile Dossier Floating Button */}
+      {/* Mobile Founder Notebook Floating Button */}
       {activeVenture && !creatingNew && !showDossier && (
         <button
           type="button"

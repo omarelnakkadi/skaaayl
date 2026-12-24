@@ -152,15 +152,31 @@ export function LandingPage() {
             <iframe
               src={`${WEB_DECK_PATH}#view=FitH`}
               title="Skaaayl 25-Slide Pitch Deck"
-              className="block h-[420px] w-full border-0 bg-[#14151C] sm:h-[640px]"
+              className="hidden h-[640px] w-full border-0 bg-[#14151C] sm:block"
             />
+            {/* Clean Mobile PDF Card (mobile browsers don't scroll PDF iframes cleanly) */}
+            <div className="flex flex-col gap-3 bg-[#14151C] p-5 sm:hidden">
+              <p className="text-sm leading-relaxed text-[#A1A4B5]">
+                Tap below to open the clean 25-slide presentation full-screen in
+                your phone&apos;s native PDF reader.
+              </p>
+              <a
+                href={WEB_DECK_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-3.5 text-center font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white"
+              >
+                Open 25-Slide Pitch Deck
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
           </div>
 
           <div className="mt-6">
             <a
               href={FULL_DECK_PATH}
               download
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#5D00D6] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-4 text-center font-mono text-[11px] font-semibold uppercase leading-snug tracking-[0.08em] text-white transition-colors hover:bg-[#5D00D6] sm:w-auto sm:px-6 sm:text-xs sm:tracking-[0.1em]"
             >
               <ArrowDownToLine className="h-4 w-4 shrink-0" />
               Download Full PDF Pitch Deck — WITH 7 EMOTIONAL PROVOCATIVE SLIDES BONUS!
@@ -218,15 +234,30 @@ export function LandingPage() {
             <iframe
               src="/Calm_Connection_10_Slide_Pitch_Deck.pdf#view=FitH"
               title="Calm Connection 10-Slide Sample Output Pitch Deck"
-              className="block h-[420px] w-full border-0 bg-[#14151C] sm:h-[640px]"
+              className="hidden h-[640px] w-full border-0 bg-[#14151C] sm:block"
             />
+            <div className="flex flex-col gap-3 bg-[#14151C] p-5 sm:hidden">
+              <p className="text-sm leading-relaxed text-[#A1A4B5]">
+                Tap below to open the 10-slide &ldquo;Calm Connection&rdquo;
+                sample pitch deck full-screen on your phone.
+              </p>
+              <a
+                href="/Calm_Connection_10_Slide_Pitch_Deck.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-3.5 text-center font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white"
+              >
+                Open 10-Slide Sample Pitch Deck
+                <ArrowUpRight className="h-4 w-4 shrink-0" />
+              </a>
+            </div>
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="/Calm_Connection_Full_Step_By_Step_Transcript.pdf"
               download
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white transition-colors hover:bg-[#5D00D6] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-4 text-center font-mono text-[11px] font-semibold uppercase leading-snug tracking-[0.08em] text-white transition-colors hover:bg-[#5D00D6] sm:w-auto sm:px-6 sm:text-xs sm:tracking-[0.1em]"
             >
               <ArrowDownToLine className="h-4 w-4 shrink-0" />
               Download PDF to See How It Works Step by Step (320-Turn
@@ -235,7 +266,7 @@ export function LandingPage() {
             <a
               href="/Calm_Connection_10_Slide_Pitch_Deck.pdf"
               download
-              className="inline-flex w-full items-center justify-center gap-2 border border-[#363A4F] px-6 py-4 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#F7F7F5] transition-colors hover:border-[#9E6BFF] hover:text-[#9E6BFF] sm:w-auto"
+              className="inline-flex w-full items-center justify-center gap-2 border border-[#363A4F] px-5 py-4 text-center font-mono text-[11px] font-semibold uppercase leading-snug tracking-[0.08em] text-[#F7F7F5] transition-colors hover:border-[#9E6BFF] hover:text-[#9E6BFF] sm:w-auto sm:px-6 sm:text-xs sm:tracking-[0.1em]"
             >
               <ArrowDownToLine className="h-4 w-4 shrink-0" />
               Download 10-Slide Sample Pitch Deck
