@@ -292,42 +292,44 @@ export function LandingPage() {
                 onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-[1200px] border border-[#222533] bg-[#0D0E10]"
               >
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222533] bg-[#12141C] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.1em]">
+                <div className="flex items-center justify-between border-b border-[#222533] bg-[#12141C] px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.1em]">
                   <span className="font-semibold text-[#9E6BFF]">
                     {current.step} / 0{APP_SHOTS.length} · {current.title}
                   </span>
+                </div>
+                <img
+                  src={current.src}
+                  alt={current.title}
+                  className="block max-h-[74vh] w-full bg-[#0B0C10] object-contain"
+                />
+                <div className="flex items-center justify-between gap-2 border-t border-[#222533] bg-[#12141C] px-3.5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] sm:px-4">
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={prevShot}
-                      className="inline-flex items-center gap-1 border border-[#363A4F] px-3 py-1.5 text-[#F7F7F5] transition-colors hover:border-[#9E6BFF] hover:text-[#9E6BFF]"
+                      className="inline-flex items-center gap-1.5 border border-[#363A4F] bg-[#141722] px-4 py-2.5 font-semibold text-[#F7F7F5] transition-colors hover:border-[#9E6BFF] hover:text-[#9E6BFF]"
                     >
-                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <ArrowLeft className="h-4 w-4" />
                       Prev
                     </button>
                     <button
                       type="button"
                       onClick={nextShot}
-                      className="inline-flex items-center gap-1 border border-[#363A4F] px-3 py-1.5 text-[#F7F7F5] transition-colors hover:border-[#9E6BFF] hover:text-[#9E6BFF]"
+                      className="inline-flex items-center gap-1.5 bg-[#6F00FF] px-5 py-2.5 font-semibold text-white transition-colors hover:bg-[#5D00D6]"
                     >
                       Next
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setLightboxOpen(false)}
-                      className="inline-flex items-center gap-1 border border-[#6F00FF] px-3 py-1.5 text-[#9E6BFF] transition-colors hover:bg-[#6F00FF]/20"
-                    >
-                      Close
-                      <X className="h-3.5 w-3.5" />
+                      <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => setLightboxOpen(false)}
+                    className="inline-flex items-center gap-1.5 border border-[#6F00FF] px-3.5 py-2.5 font-semibold text-[#9E6BFF] transition-colors hover:bg-[#6F00FF]/20"
+                  >
+                    Close
+                    <X className="h-4 w-4" />
+                  </button>
                 </div>
-                <img
-                  src={current.src}
-                  alt={current.title}
-                  className="block max-h-[82vh] w-full bg-[#0B0C10] object-contain"
-                />
               </div>
             </div>
           )}
