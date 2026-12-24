@@ -9,9 +9,20 @@ import {
   ArrowUpRight,
   X,
 } from "lucide-react";
+import { SlideDeckViewer } from "@/components/SlideDeckViewer";
 
 const WEB_DECK_PATH = "/Skaaayl_B2B_ACQ_Pitch_Deck_Web.pdf";
 const FULL_DECK_PATH = "/Skaaayl_B2B_ACQ_Pitch_Deck.pdf";
+
+const SKAAAYL_SLIDES = Array.from(
+  { length: 25 },
+  (_, i) => `/slides/skaaayl/${String(i + 1).padStart(2, "0")}.jpg`
+);
+
+const CALM_SLIDES = Array.from(
+  { length: 10 },
+  (_, i) => `/slides/calm/${String(i + 1).padStart(2, "0")}.jpg`
+);
 
 const APP_SHOTS = [
   { step: "01", title: "Open the Web App", src: "/app_shot_1.png" },
@@ -126,51 +137,13 @@ export function LandingPage() {
             32-slide PDF with the 7 emotional provocative bonus slides.
           </p>
 
-          <div className="mt-8 border border-[#E2E1DC] bg-[#14151C]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222533] bg-[#0B0C10] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A4B5] sm:px-5">
-              <span>Skaaayl_B2B_ACQ_Pitch_Deck_Web.pdf · 25 Pages</span>
-              <div className="flex items-center gap-4">
-                <a
-                  href={WEB_DECK_PATH}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#9E6BFF] hover:underline"
-                >
-                  Open Full Screen
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={FULL_DECK_PATH}
-                  download
-                  className="inline-flex items-center gap-1 font-semibold text-[#F7F7F5] hover:underline"
-                >
-                  Download Full 32-Slide PDF (7 Bonus Slides)
-                  <ArrowDownToLine className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-            <iframe
-              src={`${WEB_DECK_PATH}#view=FitH`}
-              title="Skaaayl 25-Slide Pitch Deck"
-              className="hidden h-[640px] w-full border-0 bg-[#14151C] sm:block"
-            />
-            {/* Clean Mobile PDF Card (mobile browsers don't scroll PDF iframes cleanly) */}
-            <div className="flex flex-col gap-3 bg-[#14151C] p-5 sm:hidden">
-              <p className="text-sm leading-relaxed text-[#A1A4B5]">
-                Tap below to open the clean 25-slide presentation full-screen in
-                your phone&apos;s native PDF reader.
-              </p>
-              <a
-                href={WEB_DECK_PATH}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-3.5 text-center font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white"
-              >
-                Open 25-Slide Pitch Deck
-                <ArrowUpRight className="h-4 w-4 shrink-0" />
-              </a>
-            </div>
-          </div>
+          <SlideDeckViewer
+            title="Skaaayl Pitch Deck"
+            slidePaths={SKAAAYL_SLIDES}
+            pdfOpenHref={WEB_DECK_PATH}
+            pdfDownloadHref={FULL_DECK_PATH}
+            downloadLabel="Full 32-Slide PDF"
+          />
 
           <div className="mt-6">
             <a
@@ -205,53 +178,14 @@ export function LandingPage() {
             when deciding whether or not to invest.
           </p>
 
-          <div className="mt-8 border border-[#222533] bg-[#14151C]">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#222533] bg-[#12141C] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#A1A4B5] sm:px-5">
-              <span>
-                Calm_Connection_10_Slide_Pitch_Deck.pdf · 10 Pages (Sample
-                Output)
-              </span>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href="/Calm_Connection_10_Slide_Pitch_Deck.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-[#9E6BFF] hover:underline"
-                >
-                  Open Full Screen
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href="/Calm_Connection_Full_Step_By_Step_Transcript.pdf"
-                  download
-                  className="inline-flex items-center gap-1 font-semibold text-[#F7F7F5] hover:underline"
-                >
-                  Download Step-by-Step Transcript PDF
-                  <ArrowDownToLine className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-            <iframe
-              src="/Calm_Connection_10_Slide_Pitch_Deck.pdf#view=FitH"
-              title="Calm Connection 10-Slide Sample Output Pitch Deck"
-              className="hidden h-[640px] w-full border-0 bg-[#14151C] sm:block"
-            />
-            <div className="flex flex-col gap-3 bg-[#14151C] p-5 sm:hidden">
-              <p className="text-sm leading-relaxed text-[#A1A4B5]">
-                Tap below to open the 10-slide &ldquo;Calm Connection&rdquo;
-                sample pitch deck full-screen on your phone.
-              </p>
-              <a
-                href="/Calm_Connection_10_Slide_Pitch_Deck.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#6F00FF] px-5 py-3.5 text-center font-mono text-xs font-semibold uppercase tracking-[0.1em] text-white"
-              >
-                Open 10-Slide Sample Pitch Deck
-                <ArrowUpRight className="h-4 w-4 shrink-0" />
-              </a>
-            </div>
-          </div>
+          <SlideDeckViewer
+            title="Calm Connection (Sample Output)"
+            slidePaths={CALM_SLIDES}
+            pdfOpenHref="/Calm_Connection_10_Slide_Pitch_Deck.pdf"
+            pdfDownloadHref="/Calm_Connection_Full_Step_By_Step_Transcript.pdf"
+            downloadLabel="Step-by-Step Transcript PDF"
+            darkSurface
+          />
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a
